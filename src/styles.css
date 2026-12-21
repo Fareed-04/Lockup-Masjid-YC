@@ -366,3 +366,14 @@ section { position: relative; }
   .tape__track, .dot, .scrollcue span { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* directions */
+.pin { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.facts__map { padding: 0 !important; background: var(--red) !important; transition: transform .25s, background .25s; }
+.facts__map:hover { transform: translateY(-2px); background: var(--red-deep) !important; }
+.facts__map a { display: flex; align-items: center; gap: 10px; padding: 10px 16px; }
+.facts__map a div { display: flex; flex-direction: column; }
+.facts .facts__map span { color: #ffe3e3; font-weight: 600; }
+.btn--paper { background: var(--paper); color: var(--ink); margin-top: 22px; }
+.btn--paper:hover { background: #fff; transform: translateY(-2px); }
+.btn--paper .pin { fill: var(--red); }

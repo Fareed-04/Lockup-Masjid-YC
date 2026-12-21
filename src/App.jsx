@@ -13,6 +13,7 @@ const EVENT = {
   venue: 'Bahria Grand Jamia Mosque, Lahore',
   phone: '0309 4923 923',
   phoneIntl: '923094923923',
+  maps: 'https://maps.app.goo.gl/GFau4GuQ6HK2KCLX8',
   full: 1400,
   early: 900,
 }
@@ -219,7 +220,7 @@ function Hero() {
 
           <motion.ul className="facts" variants={rise} initial="hidden" animate="show" custom={8}>
             <li><b>Sat 16 Jan · 7:00 PM</b><span>to Sun 17 Jan · 6:00 AM</span></li>
-            <li><b>Bahria Grand Jamia Mosque</b><span>Lahore</span></li>
+            <li className="facts__map"><a href={EVENT.maps} target="_blank" rel="noopener"><svg className="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Bahria Grand Jamia Mosque</b><span>Lahore · Get directions ↗</span></div></a></li>
             <li><b>Boys · Ages 14–24</b><span>Dinner &amp; refreshments included</span></li>
           </motion.ul>
         </div>
@@ -620,6 +621,7 @@ function Register() {
               <li>Late night chit-chat circles</li>
             </ul>
           </div>
+          <a className="btn btn--paper" href={EVENT.maps} target="_blank" rel="noopener"><svg className="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Directions to the mosque</a>
           <p className="reg__help">Questions? Call or WhatsApp <a href={`tel:+${EVENT.phoneIntl}`}>{EVENT.phone}</a></p>
         </motion.div>
 
@@ -750,7 +752,7 @@ function Finale() {
             <div><b>Youth Club</b><span>inspiring +ve change · since 2011</span></div>
           </div>
           <div className="foot__info">
-            <span>{EVENT.venue}</span>
+            <a href={EVENT.maps} target="_blank" rel="noopener">{EVENT.venue} ↗</a>
             <a href={`tel:+${EVENT.phoneIntl}`}>{EVENT.phone}</a>
             <span>lockup.youthclub.pk</span>
           </div>
