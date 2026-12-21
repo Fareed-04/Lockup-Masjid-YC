@@ -36,13 +36,13 @@ function useLite() {
 }
 
 /* Image with tiny preview first, full size when it scrolls near */
-function Pic({ name, alt, className = '', eager = false }) {
+function Pic({ name, alt, className = '', eager = false, hd = false }) {
   return (
     <img
       className={`pic ${className}`}
       src={`img/${name}-sm.webp`}
-      srcSet={`img/${name}-sm.webp 640w, img/${name}.webp 1600w`}
-      sizes="(max-width: 700px) 100vw, 50vw"
+      srcSet={`img/${name}-sm.webp 640w, img/${name}.webp ${hd ? 2400 : 1600}w`}
+      sizes={hd ? '(max-width: 900px) 100vw, 900px' : '(max-width: 700px) 100vw, 50vw'}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
@@ -477,7 +477,7 @@ function Night() {
           <p>Talks, dinner, late night chit-chat and much more. Here's how the night flows. The full schedule drops closer to the date.</p>
           <div className="night__pics">
             <Pic name="dinner1" alt="Boys at the buffet dinner at the last Lockup" />
-            <Pic name="circle1" alt="A speaker leading a late night circle" />
+            <Pic name="hall" alt="The packed prayer hall during a talk at the last Lockup" />
           </div>
         </motion.div>
         <ol className="flow">
@@ -528,14 +528,15 @@ function Highlights({ lite }) {
 }
 
 const GALLERY = [
-  { n: 'crowd', a: 'A packed prayer hall at the last Lockup Masjid', c: 'The hall. Packed.', big: true },
+  { n: 'crowd', a: 'A packed prayer hall at the last Lockup Masjid', c: 'The hall. Packed.', big: true, hd: true },
   { n: 'bands', a: 'LOCKED wristbands being handed out', c: 'You get locked. Literally.' },
   { n: 'face1', a: 'A young attendee listening closely', c: 'The face when the talk is about you.' },
   { n: 'circle2', a: 'A small late night discussion circle', c: '2 AM questions, answered.' },
-  { n: 'dinner2', a: 'Attendees at dinner', c: 'Dinner hits different at a masjid.' },
+  { n: 'dinner2', a: 'A plate being filled at the dinner buffet', c: 'Dinner hits different at a masjid.' },
   { n: 'phone', a: 'An attendee recording a talk on his phone', c: 'Okay, maybe one video.' },
   { n: 'face2', a: 'An attendee focused on the speaker', c: 'Plot twist: you\'re the main character.' },
   { n: 'circle3', a: 'Speakers and attendees in conversation', c: 'Real talk. Straight up.' },
+  { n: 'tea', a: 'A steaming cup of chai held up in the masjid courtyard at night', c: '3 AM chai. Non-negotiable.' },
 ]
 
 function LastTime({ lite }) {
@@ -563,7 +564,7 @@ function LastTime({ lite }) {
             <motion.figure key={g.n} className={`tile ${g.big ? 'tile--big' : ''}`}
               initial={{ opacity: 0, scale: 0.94 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.7, ease, delay: (i % 4) * 0.06 }}>
               <motion.div className="tile__in" style={!lite ? { y: i % 2 ? y1 : y2 } : undefined}>
-                <Pic name={g.n} alt={g.a} />
+                <Pic name={g.n} alt={g.a} hd={g.hd} />
               </motion.div>
               <figcaption>{g.c}</figcaption>
             </motion.figure>
