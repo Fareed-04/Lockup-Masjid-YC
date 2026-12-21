@@ -377,3 +377,4 @@ section { position: relative; }
 .btn--paper { background: var(--paper); color: var(--ink); margin-top: 22px; }
 .btn--paper:hover { background: #fff; transform: translateY(-2px); }
 .btn--paper .pin { fill: var(--red); }
+.qa__a a { color: var(--red); font-weight: 600; text-decoration: underline; }

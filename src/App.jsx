@@ -14,6 +14,7 @@ const EVENT = {
   phone: '0309 4923 923',
   phoneIntl: '923094923923',
   maps: 'https://maps.app.goo.gl/GFau4GuQ6HK2KCLX8',
+  wa: 'https://wa.me/923094923923?text=' + encodeURIComponent("Assalamu alaikum! I have a question about Lockup Masjid '27."),
   full: 1400,
   early: 900,
 }
@@ -622,7 +623,7 @@ function Register() {
             </ul>
           </div>
           <a className="btn btn--paper" href={EVENT.maps} target="_blank" rel="noopener"><svg className="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Directions to the mosque</a>
-          <p className="reg__help">Questions? Call or WhatsApp <a href={`tel:+${EVENT.phoneIntl}`}>{EVENT.phone}</a></p>
+          <p className="reg__help">Questions? Call or WhatsApp <a href={EVENT.wa} target="_blank" rel="noopener">{EVENT.phone}</a></p>
         </motion.div>
 
         <motion.form className="form" onSubmit={submit} noValidate variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1}>
@@ -699,7 +700,7 @@ const FAQS = [
   ['Is food included?', 'Yes. Dinner and refreshments are included in your ticket.'],
   ['Do I have to stay the whole night?', 'It\'s an all-night program and the best parts happen late. Plan to stay from 7 PM till 6 AM.'],
   ['Can I come with friends?', 'Yes, and you should. Pick your squad size in the form and the group price applies.'],
-  ['Something else?', `Call or WhatsApp us on ${EVENT.phone}.`],
+  ['Something else?', <>Call or WhatsApp us on <a href={EVENT.wa} target="_blank" rel="noopener">{EVENT.phone}</a>.</>],
 ]
 
 function FAQ() {
@@ -753,7 +754,7 @@ function Finale() {
           </div>
           <div className="foot__info">
             <a href={EVENT.maps} target="_blank" rel="noopener">{EVENT.venue} ↗</a>
-            <a href={`tel:+${EVENT.phoneIntl}`}>{EVENT.phone}</a>
+            <a href={EVENT.wa} target="_blank" rel="noopener">{EVENT.phone}</a>
             <span>lockup.youthclub.pk</span>
           </div>
         </div>
