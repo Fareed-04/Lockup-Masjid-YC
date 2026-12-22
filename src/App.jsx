@@ -89,7 +89,7 @@ function Nav() {
     <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
       <a href="#top" className="nav__brand" aria-label="Youth Club Lahore, back to top">
         <img src="img/yc-logo.png" alt="" width="34" height="36" />
-        <span>Youth Club <b>Lahore</b></span>
+        <span>Youth Club Lahore</span>
       </a>
       <nav className={`nav__links ${open ? 'is-open' : ''}`} aria-label="Sections">
         {links.map(([h, t]) => <a key={h} href={h} onClick={() => setOpen(false)}>{t}</a>)}
@@ -126,15 +126,15 @@ function Details() {
         <div className="deets__count"><span>Doors open in</span><Countdown /></div>
       </div>
       <dl className="deets__grid">
-        <div><dt>When</dt><dd><b>Sat 16 Jan · 7:00 PM</b><span>to Sun 17 Jan · 6:00 AM</span></dd></div>
+        <div><dt>Date &amp; time</dt><dd><b>Sat 16 Jan · 7:00 PM</b><span>to Sun 17 Jan · 6:00 AM</span></dd></div>
         <div>
-          <dt>Where</dt>
+          <dt>Location</dt>
           <dd>
             <b>Bahria Grand Jamia Mosque</b>
             <a href={EVENT.maps} target="_blank" rel="noopener" className="deets__map"><Pin /> Lahore · Get directions ↗</a>
           </dd>
         </div>
-        <div><dt>Who</dt><dd><b>Boys · Ages 14–24</b><span>Dinner &amp; refreshments included</span></dd></div>
+        <div><dt>Who is it for</dt><dd><b>Boys · Ages 14–24</b><span>Dinner &amp; refreshments included</span></dd></div>
         <div>
           <dt>Ticket</dt>
           <dd><b><s>PKR {EVENT.full.toLocaleString()}</s> PKR {EVENT.early}</b><span>Early bird &amp; group · closes {EVENT.deadline}</span></dd>
@@ -147,48 +147,47 @@ function Details() {
 function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const lockY = useTransform(scrollYProgress, [0, 1], [0, 140])
-  const lockR = useTransform(scrollYProgress, [0, 1], [-8, 4])
-  const titleY = useTransform(scrollYProgress, [0, 1], [0, 60])
+  const lockY = useTransform(scrollYProgress, [0, 1], [0, 70])
+  const alertR = useTransform(scrollYProgress, [0, 1], [8, 30])
   return (
     <section id="top" className="hero grid-paper" ref={ref}>
-      <motion.img className="hero__alert" src="brand/alert.webp" alt="" aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.6, rotate: 20 }} animate={{ opacity: 1, scale: 1, rotate: 8 }}
-        transition={{ duration: 1.2, ease, delay: 0.9 }} />
       <div className="hero__inner">
-        <div className="hero__copy">
-          <motion.div className="hero__title" style={{ y: titleY }}>
-            <h1 className="sr-only">Lockup Masjid</h1>
-            <motion.img src="brand/title.webp" alt="" aria-hidden="true" className="hero__logo"
-              initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1, ease, delay: 0.1 }} />
-            <motion.img src="brand/tape.webp" alt="" aria-hidden="true" className="hero__tape"
-              initial={{ clipPath: 'inset(0 100% 0 0)' }} animate={{ clipPath: 'inset(0 0% 0 0)' }}
-              transition={{ duration: 1.1, ease, delay: 0.7 }} />
+        <div className="stage" aria-label="Lockup Masjid. Theme this time: Enslaved!" role="img">
+          <motion.img src="brand/title.webp" alt="" className="stage__title"
+            initial={{ opacity: 0, y: 30, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1, ease, delay: 0.1 }} />
+          <motion.div className="stage__lock" style={{ y: lockY }}>
+            <motion.img src="brand/lock.webp" alt=""
+              initial={{ opacity: 0, y: -90, rotate: -18 }} animate={{ opacity: 1, y: 0, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 70, damping: 11, delay: 0.35 }} />
           </motion.div>
-
-          <motion.img src="brand/enslaved.webp" alt="Theme this time: Enslaved!" className="hero__banner"
-            initial={{ clipPath: 'inset(0 0 0 100%)', opacity: 0 }} animate={{ clipPath: 'inset(0 0 0 0%)', opacity: 1 }}
+          <motion.img src="brand/tape.webp" alt="" className="stage__tape"
+            initial={{ clipPath: 'inset(0 100% 0 0)' }} animate={{ clipPath: 'inset(0 0% 0 0)' }}
+            transition={{ duration: 1.1, ease, delay: 0.75 }} />
+          <motion.div className="stage__alert" style={{ rotate: alertR }}>
+            <motion.img src="brand/alert.webp" alt=""
+              initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, ease, delay: 1 }} />
+          </motion.div>
+          <motion.img src="brand/enslaved.webp" alt="" className="stage__banner"
+            initial={{ clipPath: 'inset(0 0 0 100%)' }} animate={{ clipPath: 'inset(0 0 0 0%)' }}
             transition={{ duration: 1, ease, delay: 1.2 }} />
+          <h1 className="sr-only">Lockup Masjid</h1>
+        </div>
 
+        <div className="hero__copy">
           <motion.p className="hero__lede" variants={rise} initial="hidden" animate="show" custom={6}>
-            You think you're free. <s>You're just on autopilot.</s>
+            <s>You think you're free.</s> You're just on autopilot.
           </motion.p>
-          <motion.p className="hero__night" variants={rise} initial="hidden" animate="show" custom={7}>
+          <motion.p className="hero__desc" variants={rise} initial="hidden" animate="show" custom={7}>
+            The scroll. The cravings. The "last time, I promise." One night in the masjid to find out what's really running your life, and how to take it back.
+          </motion.p>
+          <motion.p className="hero__night" variants={rise} initial="hidden" animate="show" custom={7.5}>
             Talks, Games, Dinner, Midnight Discussions. <b>A Night Beyond the Ordinary!</b>
           </motion.p>
-
           <motion.div className="hero__ctas" variants={rise} initial="hidden" animate="show" custom={8}>
             <a href={WA_REGISTER} target="_blank" rel="noopener" className="btn btn--red btn--lg">Lock in your spot <span className="arr">→</span></a>
             <a href="#talks" className="btn btn--ghost btn--lg">See the talks</a>
-          </motion.div>
-        </div>
-
-        <div className="hero__side">
-          <motion.div className="hero__lockwrap" style={{ y: lockY, rotate: lockR }}>
-            <motion.img src="brand/lock.webp" alt="" aria-hidden="true" className="hero__lock"
-              initial={{ opacity: 0, y: -120, rotate: -30 }} animate={{ opacity: 1, y: 0, rotate: 0 }}
-              transition={{ type: 'spring', stiffness: 70, damping: 11, delay: 0.3 }} />
           </motion.div>
         </div>
       </div>
