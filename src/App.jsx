@@ -17,6 +17,7 @@ const EVENT = {
 }
 const waLink = (text) => `https://wa.me/923094923923?text=${encodeURIComponent(text)}`
 const WA_REGISTER = waLink("Assalamu alaikum! I'd like to register for Lockup Masjid '27.\n\nName:\nAge:\nHow many people:")
+const REGISTER_URL = WA_REGISTER // swap for the Tally form link when it arrives
 const WA_ASK = waLink("Assalamu alaikum! I have a question about Lockup Masjid '27.")
 
 const ease = [0.22, 1, 0.36, 1]
@@ -94,7 +95,7 @@ function Nav() {
       <nav className={`nav__links ${open ? 'is-open' : ''}`} aria-label="Sections">
         {links.map(([h, t]) => <a key={h} href={h} onClick={() => setOpen(false)}>{t}</a>)}
       </nav>
-      <a href={WA_REGISTER} target="_blank" rel="noopener" className="btn btn--red nav__cta">Lock in · PKR {EVENT.early}</a>
+      <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn--red nav__cta">Lock in · PKR {EVENT.early}</a>
       <button className="nav__burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span /><span />
       </button>
@@ -186,7 +187,7 @@ function Hero() {
             Talks, Games, Dinner, Midnight Discussions. <b>A Night Beyond the Ordinary!</b>
           </motion.p>
           <motion.div className="hero__ctas" variants={rise} initial="hidden" animate="show" custom={8}>
-            <a href={WA_REGISTER} target="_blank" rel="noopener" className="btn btn--red btn--lg">Lock in your spot <span className="arr">→</span></a>
+            <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn--red btn--lg">Lock in your spot <span className="arr">→</span></a>
             <a href="#talks" className="btn btn--ghost btn--lg">See the talks</a>
           </motion.div>
         </div>
@@ -198,12 +199,10 @@ function Hero() {
 
 /* ------------------------------------------------------------------ */
 const TALKS = [
-  { t: 'Digital dependency', q: 'The scroll that eats your day. The phone you check before you check on yourself.', tag: 'Who\'s in control?' },
-  { t: 'Lust & p*rn', q: 'The battle nobody talks about out loud. We will, without the shame spiral.', tag: 'Owned by desire' },
-  { t: 'Unhealthy relationships', q: 'Situationships, "talking stages" and attachments that end up owning your mood.', tag: 'The chains we choose' },
-  { t: 'Peer pressure', q: 'When saying no costs you the group chat. Fitting in vs. actually being free.', tag: 'Enslaved by choice' },
-  { t: 'Compulsive habits', q: 'Vapes, gaming marathons, the stuff that started as "just for fun". What starts as a choice.', tag: 'Chase. Crave. Repeat.' },
-  { t: 'Feeling far from Allah', q: 'When the guilt loop makes you avoid the One who can actually help. And how to come back.', tag: 'Break the spell' },
+  { t: 'Emotional obsession', q: 'The phone you can\'t put down, the person you can\'t stop checking. Digital dependency and attachments that quietly start running your mood.', tag: 'Who\'s in control?' },
+  { t: 'Slavery to sexual desires', q: 'Lust and p*rn: the battle nobody talks about out loud. We will, honestly and without the shame spiral.', tag: 'Owned by desire' },
+  { t: 'Slaves to dopamine', q: 'Reels, gaming marathons, vapes, the next quick hit. What started as "just for fun" now decides your day.', tag: 'Chase. Crave. Repeat.' },
+  { t: 'Craving for validation', q: 'Likes, approval and toxic relationships. When other people\'s opinion becomes the chain you wear.', tag: 'The chains we choose' },
 ]
 
 function Talks() {
@@ -229,13 +228,13 @@ function Talks() {
         <motion.div className="traps__rail" ref={rail} style={{ x: sx }}>
           {TALKS.map((t, i) => (
             <article key={t.t} className={`trap ${i % 2 ? 'trap--paper' : ''}`}>
-              <span className="trap__n">Talk {String(i + 1).padStart(2, '0')}</span>
+              <span className="trap__n">Trap {String(i + 1).padStart(2, '0')}</span>
               <h3>{t.t}</h3>
               <p>{t.q}</p>
               <div className="trap__tags"><span>{t.tag}</span></div>
             </article>
           ))}
-          <a href={WA_REGISTER} target="_blank" rel="noopener" className="trap trap--cta">
+          <a href={REGISTER_URL} target="_blank" rel="noopener" className="trap trap--cta">
             <img src="brand/cage.webp" alt="" aria-hidden="true" className="trap__cage" loading="lazy" />
             <span className="trap__n">Exit</span>
             <h3>Break the spell.</h3>
@@ -286,12 +285,12 @@ function Speakers() {
 
 /* ------------------------------------------------------------------ */
 const FLOW = [
-  { t: '7:00 PM', h: 'Lock-in', d: 'Check in, grab your band, find your squad.' },
-  { h: 'Five traps, exposed', d: 'The talks. No filter.' },
+  { t: '7:00 PM', h: 'Lock in', d: 'Check in, grab your band, find your squad.' },
+  { h: '5 traps exposed', d: 'The talks. No filter.' },
   { h: 'Buffet dinner', d: 'Dinner and refreshments are on us.' },
-  { h: 'Competitive games', d: 'Squad vs squad, with a special giveaway.' },
-  { h: 'Midnight one-on-ones', d: 'Sit with a speaker. Ask what you\'d never ask in a crowd.' },
-  { h: 'Qiyam-ul-Lail', d: 'Night prayer together in the masjid.' },
+  { h: 'Competitive games', d: 'Squad vs squad, with a special giveaway for the winners.' },
+  { h: 'Midnight 1-on-1 discussions', d: 'Sit with a speaker and ask what you\'d never ask in a crowd.' },
+  { h: 'Qiyam ul Layl', d: 'Night prayer together in the masjid.' },
   { h: 'Quiet hour', d: 'Just you and Allah, before Fajr.' },
   { t: '6:00 AM', h: 'Walk out free', d: 'Lighter than you walked in.' },
 ]
@@ -304,8 +303,8 @@ function Night() {
           <span className="kicker">The night</span>
           <h2>7 PM to 6 AM.<br /><em>Phone down. Guard down.</em></h2>
           <div className="night__pics">
-            <figure><Pic name="hall" alt="Hundreds of boys filling the prayer hall during a talk" /></figure>
-            <figure><Pic name="oneonone" alt="A speaker in a close late-night discussion with a few boys" /></figure>
+            <figure><Pic name="nightcrowd" alt="A Youth Club volunteer facing a packed hall during a talk" /></figure>
+            <figure><Pic name="nighthalaqa" alt="A speaker answering a question up close in a late-night halaqa" /></figure>
           </div>
         </motion.div>
         <ol className="flow">
@@ -398,8 +397,39 @@ function LastEdition({ lite }) {
 }
 
 /* ------------------------------------------------------------------ */
+function BreakChain() {
+  return (
+    <section id="register" className="reg">
+      <Tape speed={36}>THEME THIS TIME: <b>ENSLAVED!</b> ✦ CHASE. CRAVE. REPEAT. ✦ BREAK THE SPELL ✦ WHO'S IN CONTROL? ✦ </Tape>
+      <div className="wrap reg__grid">
+        <motion.div className="reg__pitch" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          <span className="kicker kicker--light">Register</span>
+          <h2>Break the<br />chain.</h2>
+          <p>Spots are limited. Your excuses aren't. Registration closes <b>Friday 15 January</b>.</p>
+        </motion.div>
+        <motion.div className="price" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1}>
+          <div className="price__row">
+            <s>PKR {EVENT.full.toLocaleString()}</s>
+            <b>PKR {EVENT.early}</b>
+          </div>
+          <span>Early bird &amp; group discount</span>
+          <ul>
+            <li>All-night program, 7 PM to 6 AM</li>
+            <li>Talks by all five speakers</li>
+            <li>Dinner &amp; refreshments included</li>
+            <li>Midnight group discussions</li>
+          </ul>
+          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn--yellow price__btn">Register now →</a>
+          <p className="reg__help">Questions? WhatsApp <a href={WA_ASK} target="_blank" rel="noopener">{EVENT.phone}</a> (messages only, no calls)</p>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 const FAQS = [
-  ['How do I register?', <>Tap any "Lock in" button. It opens WhatsApp with a short message to fill in (name, age, how many people). Send it and our team will confirm your spot and how to pay.</>],
+  ['How do I register?', <>Tap any "Register now" or "Lock in" button and fill in the short form. Our team will confirm your spot and how to pay.</>],
   ['Who can come?', 'Lockup Masjid is for boys aged 14 to 24.'],
   ['When and where exactly?', <>It starts Saturday 16 January at 7:00 PM and ends Sunday 17 January at 6:00 AM, at {EVENT.venue}. <a href={EVENT.maps} target="_blank" rel="noopener">Get directions</a>.</>],
   ['How much is it?', `The full price is PKR ${EVENT.full.toLocaleString()}. Early bird and group registrations are PKR ${EVENT.early}. Registration closes ${EVENT.deadline}.`],
@@ -450,7 +480,7 @@ function Finale() {
           Are you really as free<br />as you think you are?
         </motion.p>
         <div className="finale__ctas">
-          <motion.a href={WA_REGISTER} target="_blank" rel="noopener" className="btn btn--red btn--lg" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+          <motion.a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn--red btn--lg" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
             Find out on the 16th →
           </motion.a>
           <a href={EVENT.maps} target="_blank" rel="noopener" className="btn btn--paper btn--lg"><Pin /> Directions to the mosque</a>
@@ -485,7 +515,7 @@ function MobileBar() {
       {show && (
         <motion.div className="mbar" initial={{ y: 100 }} animate={{ y: 0 }} exit={{ y: 100 }} transition={{ type: 'spring', stiffness: 300, damping: 30 }}>
           <div><b>Sat 16 Jan · 7 PM</b><span><s>1400</s> PKR {EVENT.early}</span></div>
-          <a href={WA_REGISTER} target="_blank" rel="noopener" className="btn btn--red">Lock in →</a>
+          <a href={REGISTER_URL} target="_blank" rel="noopener" className="btn btn--red">Lock in →</a>
         </motion.div>
       )}
     </AnimatePresence>
@@ -510,6 +540,7 @@ export default function App() {
         <Speakers />
         <Night />
         <LastEdition lite={lite} />
+        <BreakChain />
         <FAQ />
         <Finale />
       </main>

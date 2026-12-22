@@ -514,3 +514,31 @@ section { position: relative; }
   .hero__ctas { flex-direction: column; align-items: stretch; }
   .hero__ctas .btn { width: 100%; }
 }
+
+/* ================= round 4 ================= */
+.reg { padding-bottom: 90px; }
+.reg__grid { grid-template-columns: 1fr 1fr; align-items: center; padding-top: 80px; gap: 40px; }
+.reg__pitch p { font-size: 18px; max-width: 440px; }
+.price { margin-top: 0; max-width: 460px; justify-self: end; width: 100%; }
+.price__btn { margin-top: 20px; width: 100%; }
+.reg__help { margin-top: 14px; font-size: 14px; opacity: .9; }
+.night__pics .pic:last-child { margin-top: 0; }
+@media (max-width: 900px) {
+  .reg__grid { grid-template-columns: 1fr; padding-top: 60px; gap: 24px; }
+  .price { justify-self: stretch; }
+}
+@media (max-width: 700px) {
+  .night { padding: 56px 0; }
+  .night__grid { gap: 22px; }
+  .night h2 { font-size: 40px; margin-bottom: 8px; }
+  .night__pics { margin-top: 16px; gap: 8px; }
+  .night__pics .pic { aspect-ratio: 1 / 1; border-radius: 12px; }
+  .flow { gap: 6px; }
+  .flow li { padding: 9px 12px; gap: 12px; border-radius: 12px; }
+  .flow__n { font-size: 17px; min-width: 22px; }
+  .flow h3 { font-size: 15.5px; }
+  .flow h3 small { font-size: 10px; padding: 1px 6px; }
+  .flow p { font-size: 13px; line-height: 1.4; }
+  .reg h2 { font-size: 64px; }
+  .price__row b { font-size: 48px; }
+}
